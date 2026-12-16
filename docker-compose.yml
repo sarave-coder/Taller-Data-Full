@@ -1,0 +1,27 @@
+services:
+  notebook:
+    image: jupyter/datascience-notebook
+    container_name: taller_notebook
+    volumes:
+      - ./notebooks:/home/jovyan/work
+    ports:
+      - 8888:8888
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    
+  api:
+    build: ./api
+    container_name: taller_api
+    ports:
+      - 5000:5000
+    volumes:
+      - ./api:/app
+
+  client:
+    build: ./client
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    container_name: taller_client
+    ports:
+      - 5173:5173
