@@ -1,0 +1,5 @@
+Etapa,Antes,Después,Descartados
+Solo alquileres,101365,101365,0
+Duplicados exactos,101365,101365,0
+Nulos en variables básicas,101365,101365,0
+Valores incoherentes,101365,95407,5958

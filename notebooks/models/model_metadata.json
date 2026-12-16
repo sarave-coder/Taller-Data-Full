@@ -1,0 +1,30 @@
+{
+  "modelo": "GradientBoosting",
+  "aceptado": true,
+  "features": [
+    "surface",
+    "bedrooms",
+    "restrooms"
+  ],
+  "target": "price",
+  "test": {
+    "MAE": 530.2953046064516,
+    "RMSE": 5989.877615261945,
+    "R2": 0.010821552581846028,
+    "no_positivas": 0
+  },
+  "dummy": {
+    "MAE": 602.5068651084792,
+    "RMSE": 6034.356554629808,
+    "R2": -0.003923644964571427,
+    "no_positivas": 0
+  },
+  "mae_cv": 618.9744980997398,
+  "train_sha256": "27afe751acfcda3c7ee85189b0b21e73c4aaeb3cdfb1a6f57c15fa137002b22a",
+  "test_sha256": "090e97c9a2f2d66b67f80c1ace7936b3b0ef5c1c8252d5156f2ad6a687554d08",
+  "sklearn_version": "1.8.0",
+  "python_version": "3.11.9",
+  "numpy_version": "2.3.5",
+  "pandas_version": "2.2.3",
+  "model_sha256": "f5670bf24702d4f43b15358ac30ee3ab52efcc0d69da80e462b65e7e14ea5e0d"
+}

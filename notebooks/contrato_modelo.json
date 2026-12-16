@@ -1,0 +1,19 @@
+{
+  "features": [
+    "surface",
+    "bedrooms",
+    "restrooms"
+  ],
+  "target": "price",
+  "endpoint": "/predict",
+  "method": "POST",
+  "example_input": {
+    "surface": 80,
+    "bedrooms": 2,
+    "restrooms": 1
+  },
+  "example_output": {
+    "prediction": 900.0
+  },
+  "note": "Precio de ejemplo ficticio, no predicción real"
+}
