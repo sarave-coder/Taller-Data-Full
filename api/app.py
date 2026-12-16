@@ -1,11 +1,11 @@
+import json
 import os
 import numpy as np
 import pandas as pd
-import plotly.express as px
 from flask import Flask, jsonify, request
-from flask_cors import CORS
 
 app = Flask(__name__)
+
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
@@ -68,20 +68,23 @@ def predict():
     raw_preds = model.predict(input_df)
     predictions = [float(p) for p in raw_preds]
 
-    fig = px.bar(
-        x=[f"House {i + 1}" for i in range(len(predictions))],
-        y=predictions,
-    )
-    fig.update_layout(
-        title="Housing Price Prediction",
-        xaxis_title="House",
-        yaxis_title="Price",
-        showlegend=False,
-    )
+    graph = json.dumps({
+        "data": [{
+            "type": "bar",
+            "x": [f"House {i + 1}" for i in range(len(predictions))],
+            "y": predictions,
+        }],
+        "layout": {
+            "title": {"text": "Housing Price Prediction"},
+            "xaxis": {"title": {"text": "House"}},
+            "yaxis": {"title": {"text": "Price"}},
+            "showlegend": False,
+        },
+    })
 
     return jsonify({
         "prediction": predictions,
-        "graph": fig.to_json(),
+        "graph": graph,
     })
 
 
