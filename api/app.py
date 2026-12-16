@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import pickle
 
+=======
+import os
+>>>>>>> b1da534311ec2defae9be04db885bed98e28f292
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -9,6 +13,7 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
+<<<<<<< HEAD
 # Modelo entrenado en notebooks/test.ipynb (Pipeline: preprocesado + HistGradientBoosting)
 with open("models/model.pkl", "rb") as f:
     model = pickle.load(f)
@@ -75,11 +80,24 @@ def make_graph(input_df, prediction):
     return fig.to_json()
 
 
+=======
+MODEL_PATH = os.getenv("MODEL_PATH", "models/model.pkl")
+COLUMNS = ["surface", "bedrooms", "restrooms"]
+
+model = pd.read_pickle(MODEL_PATH)
+
+
+def _to_list(value):
+    return value if isinstance(value, list) else [value]
+
+
+>>>>>>> b1da534311ec2defae9be04db885bed98e28f292
 @app.route("/")
 def home():
     return jsonify({"message": "Welcome to the housing API!"})
 
 
+<<<<<<< HEAD
 @app.route("/locations")
 def locations():
     """Lista de provincias válidas, para el desplegable del front."""
@@ -105,8 +123,56 @@ def predict():
     return jsonify({
         "prediction": prediction if is_multiple else prediction[0],
         "graph": make_graph(input_df, prediction),
+=======
+@app.route("/predict", methods=["POST"])
+def predict():
+    data = request.get_json(force=True) or {}
+
+    for col in COLUMNS:
+        if col not in data:
+            return jsonify({"error": f"Missing field: {col}"}), 400
+
+    try:
+        surfaces = [int(x) for x in _to_list(data["surface"])]
+        bedrooms = [int(x) for x in _to_list(data["bedrooms"])]
+        restrooms = [int(x) for x in _to_list(data["restrooms"])]
+    except (TypeError, ValueError):
+        return jsonify({"error": "surface, bedrooms and restrooms must contain integer values"}), 400
+
+    if not (len(surfaces) == len(bedrooms) == len(restrooms)) or len(surfaces) == 0:
+        return jsonify({
+            "error": "surface, bedrooms and restrooms must be non-empty lists of equal length"
+        }), 400
+
+    input_df = pd.DataFrame(
+        np.column_stack([surfaces, bedrooms, restrooms]),
+        columns=COLUMNS,
+    )
+
+    raw_preds = model.predict(input_df)
+    predictions = [float(p) for p in raw_preds]
+
+    fig = px.bar(
+        x=[f"House {i + 1}" for i in range(len(predictions))],
+        y=predictions,
+    )
+    fig.update_layout(
+        title="Housing Price Prediction",
+        xaxis_title="House",
+        yaxis_title="Price",
+        showlegend=False,
+    )
+
+    return jsonify({
+        "prediction": predictions,
+        "graph": fig.to_json(),
+>>>>>>> b1da534311ec2defae9be04db885bed98e28f292
     })
 
 
 if __name__ == "__main__":
+<<<<<<< HEAD
     app.run(debug=True, host="0.0.0.0")
+=======
+    app.run(debug=True, host="0.0.0.0", port=5000)
+>>>>>>> b1da534311ec2defae9be04db885bed98e28f292
